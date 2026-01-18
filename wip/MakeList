@@ -1,0 +1,4 @@
+PLUGINS = c_echo.so c_sweep.so c_printf.so
+
+TESTDIR = tests
+TEST_PLUGINS = ${PLUGINS}

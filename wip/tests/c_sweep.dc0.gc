@@ -1,0 +1,13 @@
+verilog
+
+parameter real a=1;
+
+resistor #(a) r1(a, b);
+
+`print dc r(r1)
+
+`sweep 5 a 0.2 1
+`dc
+go
+
+`end

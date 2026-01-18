@@ -1,0 +1,16 @@
+verilog
+
+parameter real a=1;
+
+`echo sweep test
+
+`echo > sweep.tmp.out
+
+`sweep 10 a 0 1
+`printf "tmpa=%f\n" a, >> sweep.tmp.out
+`printf "a=%f\n" a
+`echo
+`echo >> sweep.tmp.out
+go
+
+`end

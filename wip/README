@@ -1,0 +1,13 @@
+These plugins are a work in progress. See tests for basic usage.
+
+- c_echo.cc. echo command
+  output the tail of the command line including the newline character.
+
+- c_printf.cc. printf command
+  like c_echo.cc, but allows for formatted substitutions
+  similar to printf (1).
+
+- c_sweep.cc. sweep command
+  execute a command block multiple times.
+  this variant modifies parameter values
+  does not support nested calls
