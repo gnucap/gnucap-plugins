@@ -1,0 +1,25 @@
+Thanks for wanting to contribute to Gnucap
+
+Gnucap is designed as a modular system around a core library. The core library
+is considered stable. Most user functionality is implemented as plugins, and
+this includes all device models, (model) language support, simulation commands
+and more.
+
+The plugins repository serves as a collection for plugins that enhance the
+Gnucap simulator in a meaningful way and align with the overall project goals.
+(Note that device models do not belong here). Once accepted, your contribution
+will be subject to basic checks and maintainance. Please consider the following
+points to streamline the review and integration process.
+
+- adhere to our coding style where possible [1]
+- clean compilation, no warnings during debug build
+- reasonable test coverage [2] is mandatory
+- documentation is required: add a README file
+- we recommend code submissions through codeberg [3]
+- AI generated work must be declared as such
+
+Feel encouraged to submit unfinished work and work in progress for any purpose.
+
+[1] http://gnucap.org/dokuwiki/doku.php/gnucap:manual:tech:style
+[2] http://gnucap.org/dokuwiki/doku.php/gnucap:manual:tech:testing
+[3] https://codeberg.org/gnucap/gnucap-plugins/pulls

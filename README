@@ -1,0 +1,16 @@
+plugins for gnucap
+
+## purpose
+
+easy access to gnucap extensions and related work
+contributions welcome, cf CONTRIBUTE
+
+## build (recommended procedure)
+
+$ (cd section)
+$ mkdir build
+$ cd build
+$ ../configure [--enable-debug]
+$ make
+$ make check
+$ (make install)
