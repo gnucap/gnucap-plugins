@@ -1,2 +1,2 @@
-SUBDIRS = cmd
+SUBDIRS = cmd sim
 EXTRA_RECURSIVE_TARGETS = check

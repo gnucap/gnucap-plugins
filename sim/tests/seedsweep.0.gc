@@ -1,0 +1,16 @@
+verilog
+
+ground gnd;
+
+module tb()
+	parameter rr = 0;
+	resistor #(.r($rdist_normal(0,1,2))) r1(gnd, gnd);
+	resistor #(.r(rr)) r2(gnd, gnd);
+	resistor #(.r(rr)) r3(gnd, gnd);
+endmodule
+
+tb #(.rr($rdist_normal(0,42,1)) dd();
+
+print dc r(dd.r*)
+
+dc $seed 1 100 10

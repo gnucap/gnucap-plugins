@@ -1,0 +1,20 @@
+Supplementary plugins related to simulation
+Partly to show concepts, some incomplete.
+
+== s_dc_seed.cc
+
+Modified version of s_dc.cc, the DC sweep command. This one allows sweeping
+a "$seed" fake parameter, which corresponds to the OPT::rndseed global option.
+The OPT::rndseed global variable is normally set using "option seed". The fake
+parameter sweep blends with other parameter or device value sweeps.
+
+Example. To run a dc analysis with the various seeds normally set using
+
+option seed=0
+option seed=10
+..
+option seed=100,
+
+do
+
+gnucap> dc $seed 0 100 10

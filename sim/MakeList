@@ -1,0 +1,8 @@
+PLUGINS = s_dc_seed.so
+TARGET = ${PLUGINS}
+
+INSTALL_FILES = $(PLUGINS)
+INSTALL_DIR = $(PREFIX)/lib/gnucap/plugins/sim
+
+TESTDIR = tests
+TEST_PLUGINS = ${PLUGINS}
