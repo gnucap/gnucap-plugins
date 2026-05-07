@@ -1,0 +1,2 @@
+SUBDIRS = cmd
+EXTRA_RECURSIVE_TARGETS = check

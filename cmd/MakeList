@@ -2,7 +2,10 @@ PLUGINS = c_echo.so c_sweep.so c_printf.so
 TARGET = ${PLUGINS}
 
 INSTALL_FILES = ${PLUGINS}
-INSTALL_DIR = $(PREFIX)/lib/gnucap/plugins
+INSTALL_DIR = $(PREFIX)/lib/gnucap/plugins/cmd
 
 TESTDIR = tests
 TEST_PLUGINS = ${PLUGINS}
+
+# BUG
+# include ${top_srcdir}/Make.test
