@@ -31,7 +31,7 @@ namespace {
 /*--------------------------------------------------------------------------*/
 class CMD_ : public CMD {
 public:
-  void do_it(CS& cmd, CARD_LIST* Scope) {
+  void do_it(CS& cmd, CARD_LIST* Scope)override {
     assert(Scope);
     char s1[2048];
     char* oseek=s1;
@@ -71,9 +71,9 @@ public:
       double d=0.;
       try{
 	d = r.eval();
-      } catch (Exception& e) { untested();
+      } catch (Exception const& err) { untested();
 	incomplete();
-	throw e;
+	throw err;
       }
 
       percend = strchrnul(percend+1, '%');

@@ -35,7 +35,6 @@ extern int swp_nest;
 /*--------------------------------------------------------------------------*/
 namespace {
   static std::string tempfile = STEPFILE;
-  std::vector<std::string> body[swp_nest_max];
   std::string para_name[swp_nest_max];
   double start[swp_nest_max];
   double last[swp_nest_max];
@@ -86,7 +85,6 @@ static void setup(CS& cmd, CARD_LIST* Scope)
   cmd >> c;
   c.e_val(2., params);
 
-  int swp_nest_bak = swp_nest;
   while(cmd.more()){
     cmd >> para_name[swp_nest];
     cmd >> s;
@@ -156,12 +154,12 @@ private:
     swp_count[swp_nest] = 0;
   }
 /*--------------------------------------------------------------------------*/
-  void buildfile(CS& cmd, CARD_LIST& body) {
+  void buildfile(CS& cmd, CARD_LIST& stash) {
     unsigned nest = 0;
 
     DEV_DOT* d = new DEV_DOT;
     d->set(std::string("// ") + cmd.fullstring().c_str());
-    body.push_back(d);
+    stash.push_back(d);
 
     for (;;) {
       cmd.getline("sweep>");
@@ -181,7 +179,7 @@ private:
 	d = new DEV_DOT;
 	d->set(cmd.fullstring().c_str());
 	trace1("build", d->s());
-	body.push_back(d);
+	stash.push_back(d);
       }
     }
 #if 0
