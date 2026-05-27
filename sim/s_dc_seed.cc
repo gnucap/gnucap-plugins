@@ -1,6 +1,6 @@
 /*$Id: s_dc.cc 2016/09/22 al $ -*- C++ -*-
  * Copyright (C) 2001 Albert Davis
- * Author: Albert Davis <aldavis@gnu.org>
+ *               2026 Felix Salfelder
  *
  * This file is part of "Gnucap", the Gnu Circuit Analysis Package
  *
@@ -19,7 +19,7 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
  * 02110-1301, USA.
  *------------------------------------------------------------------
- * dc analysis top
+ * dc analysis top, with $seed pseudovariable
  */
 #include "globals.h"
 #include "u_status.h"
@@ -31,7 +31,6 @@
 #include "constant.h"
 #include "m_random.h"
 #include "s__init.cc"
-#include "s__matrix.cc"
 #include "s__out.cc"
 #include "s__solve.cc"
 /*--------------------------------------------------------------------------*/
@@ -107,7 +106,7 @@ protected:
     assert(_sweepval[i]);
     std::string n = _param_name[i];
     if(n=="$seed"){
-      OPT::rndseed = d;
+      OPT::rndseed = int(d);
     }else if(n!=""){
       PARAM_LIST* pl = _scope->params();
       assert(pl);
