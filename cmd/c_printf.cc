@@ -39,6 +39,11 @@ public:
     trace1("printf::do_it", cmd.tail());
     Quoted_String s;
     cmd >> s;
+    if(!cmd){
+      throw Exception_CS("need string\n", cmd);
+    }else{
+      assert(s.c_str());
+    }
     OMSTREAM _out = IO::mstdout;
     _out.reset();
     // .String::operator std::string());
