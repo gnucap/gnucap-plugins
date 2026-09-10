@@ -1,0 +1,27 @@
+options list
+
+options rndseed=1
+
+* global
+eval $rdist_uniform(0, 1., 2., "global")
+* global again
+eval $rdist_uniform(0, 1., 2., "global")
+* instance
+eval $rdist_uniform(0, 1., 2., "instance")
+* instance again
+eval $rdist_uniform(0, 1., 2., "instance")
+* global again
+eval $rdist_uniform(0, 1., 2., "global")
+
+options rndseed=7
+
+* global
+eval $rdist_uniform(0, 1., 2., "global")
+* global again
+eval $rdist_uniform(0, 1., 2., "global")
+* instance
+eval $rdist_uniform(0, 1., 2., "instance")
+* instance again
+eval $rdist_uniform(0, 1., 2., "instance")
+* global again
+eval $rdist_uniform(0, 1., 2., "global")

@@ -1,0 +1,32 @@
+"options rndseed=1 "
+"* global "
+"eval $rdist_uniform(0, 1., 2., "global") "
+$rdist_uniform(0, 1., 2., "global")= 1.00001609325599
+"* global again "
+"eval $rdist_uniform(0, 1., 2., "global") "
+$rdist_uniform(0, 1., 2., "global")= 1.00001609325599
+"* instance "
+"eval $rdist_uniform(0, 1., 2., "instance") "
+$rdist_uniform(0, 1., 2., "instance")= 1.00001609325599
+"* instance again "
+"eval $rdist_uniform(0, 1., 2., "instance") "
+$rdist_uniform(0, 1., 2., "instance")= 1.110740913241
+"* global again "
+"eval $rdist_uniform(0, 1., 2., "global") "
+$rdist_uniform(0, 1., 2., "global")= 1.00001609325599
+"options rndseed=7 "
+"* global "
+"eval $rdist_uniform(0, 1., 2., "global") "
+$rdist_uniform(0, 1., 2., "global")= 1.00011265279204
+"* global again "
+"eval $rdist_uniform(0, 1., 2., "global") "
+$rdist_uniform(0, 1., 2., "global")= 1.00011265279204
+"* instance "
+"eval $rdist_uniform(0, 1., 2., "instance") "
+$rdist_uniform(0, 1., 2., "instance")= 1.00011265279204
+"* instance again "
+"eval $rdist_uniform(0, 1., 2., "instance") "
+$rdist_uniform(0, 1., 2., "instance")= 1.77508995236036
+"* global again "
+"eval $rdist_uniform(0, 1., 2., "global") "
+$rdist_uniform(0, 1., 2., "global")= 1.00011265279204

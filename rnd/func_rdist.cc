@@ -121,12 +121,38 @@ int32_t get_int(Base const* b)
 }
 /*--------------------------------------------------------------------------*/
 std::string get_string(Base const* b)
-{ untested();
+{
   std::string p;
-  if(auto f = dynamic_cast<String const*>(b)){ untested();
+  if(auto f = dynamic_cast<String const*>(b)){
     return f->val_string();
   }else{ untested();
     throw Exception("not string\n");
+  }
+}
+/*--------------------------------------------------------------------------*/
+int32_t& get_seed(int argc, int argmax, Base const** args)
+{
+  bool global = false;
+  if(argc == argmax){
+    std::string type_string = get_string(args[0]);
+    if(type_string == "\"instance\""){
+    }else if(type_string == "\"global\""){
+      global = true;
+    }else{ untested();
+      throw Exception("invalid type_string: " + type_string + "\n");
+    }
+  }else{
+    assert(argc == argmax - 1);
+  }
+
+  int32_t init = get_int(args[argc - 1]);
+
+  if(global){
+    static int32_t s;
+    s = init + OPT::rndseed;
+    return s;
+  }else{
+    return random_seed(init);
   }
 }
 /*--------------------------------------------------------------------------*/
@@ -135,34 +161,15 @@ public:
   explicit RDIST_UNIFORM() : FUNCTION() {}
 public:
   void stack_op(Expression* E)const override {
-
-    Base const* args[4];
-    int argc = get_args(E, args, 3, 4);
-
-    // E >> init >> a1 >> a0 [ >> slot ];
-    bool global = false;
-    if(argc == 4){ untested();
-      std::string slot = get_string(args[0]);
-      if(slot == "\"instance\""){ untested();
-      }else if(slot == "\"global\""){ untested();
-        global = true;
-      }else{ untested();
-      }
-    }else{
-      assert(argc==3);
-    }
+    const int argmax = 4;
+    Base const* args[argmax];
+    int argc = get_args(E, args, 3, argmax);
 
     double a0 = get_double(args[argc-3]);
     double a1 = get_double(args[argc-2]);
-    int32_t init = get_int(args[argc-1]);
+    int32_t& seed = get_seed(argc, argmax, args);
 
-    double u;
-    if(global){ untested();
-      int32_t seed = init + OPT::rndseed;
-      u = rdist::uniform(seed, a1, a0);
-    }else{
-      u = rdist::uniform(random_seed(init), a1, a0);
-    }
+    double u = rdist::uniform(seed, a1, a0);
 
     delete_args(E, argc);
     Float* f = new Float(u);
@@ -176,32 +183,16 @@ public:
   explicit RDIST_NORMAL() : FUNCTION() {}
 public:
   void stack_op(Expression* E)const override {
-    Base const* args[4];
-    int argc = get_args(E, args, 3, 4);
+    const int argmax = 4;
+    Base const* args[argmax];
+    int argc = get_args(E, args, 3, argmax);
 
-    // E >> init >> a1 >> a0 [ >> slot ];
-    bool global = false;
-    if(argc == 4){ untested();
-      std::string slot = get_string(args[0]);
-      if(slot == "\"instance\""){ untested();
-      }else if(slot == "\"global\""){ untested();
-       global = true;
-      }else{ untested();
-      }
-    }else{
-      assert(argc==3);
-    }
     double a0 = get_double(args[argc-3]);
     double a1 = get_double(args[argc-2]);
-    int32_t init = get_int(args[argc-1]);
+    int32_t& seed = get_seed(argc, argmax, args);
 
-    double u;
-    if(global){ untested();
-      int32_t seed = init + OPT::rndseed;
-      u = rdist::normal(seed, a1, a0);
-    }else{
-      u = rdist::normal(random_seed(init), a1, a0);
-    }
+    double u = rdist::normal(seed, a1, a0);
+
     delete_args(E, argc);
     Float* f = new Float(u);
     E->push_back(new Token_CONSTANT(f));
