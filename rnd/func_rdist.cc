@@ -48,7 +48,7 @@ int get_args(Expression* E, Base const** a, int min_args, int max_args=0)
       assert(it!=E->begin()); // inside PARLIST. expecting STOP
       --it;
     }else if(dynamic_cast<Token_STOP const*>(*it)){
-      if(i<min_args){ untested();
+      if(i<min_args){
         throw Exception("need more args");
       }else{
       }
@@ -58,7 +58,7 @@ int get_args(Expression* E, Base const** a, int min_args, int max_args=0)
     }
   }
   if(dynamic_cast<Token_STOP const*>(*it)) {
-  }else{ untested();
+  }else{
     throw Exception("too many args");
   }
 
@@ -90,12 +90,12 @@ double get_double(Base const* b)
   }else if(auto i = dynamic_cast<Integer const*>(b)){
     p = i->value();
     ok = true;
-  }else{ untested();
+  }else{
   }
 
   if(ok){
     return p;
-  }else{ untested();
+  }else{
     throw Exception("not double\n");
   }
 }
@@ -125,7 +125,7 @@ std::string get_string(Base const* b)
   std::string p;
   if(auto f = dynamic_cast<String const*>(b)){
     return f->val_string();
-  }else{ untested();
+  }else{
     throw Exception("not string\n");
   }
 }

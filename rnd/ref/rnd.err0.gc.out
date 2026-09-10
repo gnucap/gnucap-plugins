@@ -1,0 +1,8 @@
+"eval $rdist_uniform(0) "
+$rdist_uniform(0)=$rdist_uniform(0)
+"eval $rdist_uniform(0, 1., "global") "
+$rdist_uniform(0, 1., "global")=$rdist_uniform(0,  1., "global")
+"eval $rdist_uniform(0, 1., 5., 2., "instance") "
+$rdist_uniform(0, 1., 5., 2., "instance")=$rdist_uniform(0,  1.,  5.,  2., "instance")
+"eval $rdist_uniform(0, 1., 5., 42.) "
+$rdist_uniform(0, 1., 5., 42.)=$rdist_uniform(0,  1.,  5.,  42.)
