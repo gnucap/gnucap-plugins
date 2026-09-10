@@ -1,0 +1,4 @@
+#!/bin/sh
+# temporary kludge. use local copy
+dirname=$( dirname $0 )
+exec ${dirname}/../configure "$@"
