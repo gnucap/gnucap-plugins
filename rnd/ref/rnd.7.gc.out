@@ -1,0 +1,40 @@
+"verilog "
+"module device_a(in, out);"
+"    inout in, out;"
+"    electrical in, out;"
+"    parameter real r = $rdist_normal(1, 0., 1., "global");"
+"    resistor #(.r(r)) r1(in, out);"
+"endmodule"
+""
+"module device_b(in, out);"
+"    inout in, out;"
+"    electrical in, out;"
+"    parameter real r = $rdist_normal(1, 0., 1., "global");"
+"    resistor #(.r(r)) r1(in, out);"
+"endmodule"
+""
+"module test();"
+"    electrical in1, in2;"
+""
+"    ground gnd;"
+""
+"    vsource #(.dc(1.0)) v1(in1, gnd);"
+"    vsource #(.dc(1.0)) v2(in2, gnd);"
+""
+"    device_a da(in1, gnd);"
+"    device_b db(in2, gnd);"
+"endmodule"
+""
+"test tb();"
+""
+"// BUG: da and db have the same resistance"
+"print op r(tb.da.r1) r(tb.db.r1) i(tb.v1) i(tb.v2)"
+"op"
+#           r(tb.da.r1) r(tb.db.r1) i(tb.v1)   i(tb.v2)  
+ 27.        0.5508     0.5508    -1.8155    -1.8155    
+"status notime"
+Gnucap   System status
+iterations: op=4, dc=0, tran=0, fourier=0, total=4
+transient timesteps: accepted=0, rejected=0, total=0
+nodes: user=0, subckt=2, model=0, total=2
+dctran density=50.0%, ac density=50.0%
