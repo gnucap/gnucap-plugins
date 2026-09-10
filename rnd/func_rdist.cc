@@ -24,6 +24,8 @@
 #include "globals.h"
 #include "io_.h"
 /*--------------------------------------------------------------------------*/
+namespace {
+/*--------------------------------------------------------------------------*/
 int get_args(Expression* E, Base const** a, int min_args, int max_args=0)
 {
   max_args = max_args?:min_args;
@@ -127,8 +129,6 @@ std::string get_string(Base const* b)
     throw Exception("not string\n");
   }
 }
-/*--------------------------------------------------------------------------*/
-namespace {
 /*--------------------------------------------------------------------------*/
 class RDIST_UNIFORM : public FUNCTION {
 public:
