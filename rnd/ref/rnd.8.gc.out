@@ -1,0 +1,29 @@
+"options rndseed=7 "
+"eval $rdist_uniform(0, 1., 2., "global") "
+$rdist_uniform(0, 1., 2., "global")= 1.00011265279204
+"eval $rdist_uniform(0, 1., 2., "instance") "
+$rdist_uniform(0, 1., 2., "instance")= 1.00011265279204
+"eval $rdist_normal(0, 1., 2., "global") "
+$rdist_normal(0, 1., 2., "global")= 3.30326957070337
+"eval $rdist_normal(0, 1., 2., "instance") "
+$rdist_normal(0, 1., 2., "instance")= 3.19023811585495
+"eval $rdist_exponential(0, 1., "global") "
+$rdist_exponential(0, 1., "global")= 9.09120010630186
+"eval $rdist_exponential(0, 1., "instance") "
+$rdist_exponential(0, 1., "instance")= 0.383656126660611
+"eval $rdist_poisson(0, 10., "global") "
+$rdist_poisson(0, 10., "global")= 3.
+"eval $rdist_poisson(0, 10., "instance") "
+$rdist_poisson(0, 10., "instance")= 5.
+"eval $rdist_chi_square(0, 1, "global") "
+$rdist_chi_square(0, 1, "global")= 1.32626267883202
+"eval $rdist_chi_square(0, 1, "instance") "
+$rdist_chi_square(0, 1, "instance")= 0.0224162696696536
+"eval $rdist_t(0, 1, "global") "
+$rdist_t(0, 1, "global")=-0.508436381889546
+"eval $rdist_t(0, 1, "instance") "
+$rdist_t(0, 1, "instance")=-0.780936270933812
+"eval $rdist_erlang(0, 1., 2., "global") "
+$rdist_erlang(0, 1., 2., "global")= 18.1824002126037
+"eval $rdist_erlang(0, 1., 2., "instance") "
+$rdist_erlang(0, 1., 2., "instance")= 2.35067105196824

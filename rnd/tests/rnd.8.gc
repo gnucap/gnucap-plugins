@@ -1,0 +1,17 @@
+options list
+options rndseed=7
+
+eval $rdist_uniform(0, 1., 2., "global")
+eval $rdist_uniform(0, 1., 2., "instance")
+eval $rdist_normal(0, 1., 2., "global")
+eval $rdist_normal(0, 1., 2., "instance")
+eval $rdist_exponential(0, 1., "global")
+eval $rdist_exponential(0, 1., "instance")
+eval $rdist_poisson(0, 10., "global")
+eval $rdist_poisson(0, 10., "instance")
+eval $rdist_chi_square(0, 1, "global")
+eval $rdist_chi_square(0, 1, "instance")
+eval $rdist_t(0, 1, "global")
+eval $rdist_t(0, 1, "instance")
+eval $rdist_erlang(0, 1., 2., "global")
+eval $rdist_erlang(0, 1., 2., "instance")

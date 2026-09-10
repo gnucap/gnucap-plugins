@@ -205,15 +205,16 @@ public:
   explicit RDIST_EXPONENTIAL() : FUNCTION() {}
 public:
   void stack_op(Expression* E)const override {
-    Base const* args[2];
-    get_args(E, args, 2);
+    const int argmax = 3;
+    Base const* args[argmax];
+    int argc = get_args(E, args, 2, argmax);
 
-    double a0 = get_double(args[0]);
-    int32_t init = get_int(args[1]);
+    double a0 = get_double(args[argc-2]);
+    int32_t& seed = get_seed(argc, argmax, args);
 
-    double u = rdist::exponential(random_seed(init), a0);
+    double u = rdist::exponential(seed, a0);
 
-    delete_args(E, 2);
+    delete_args(E, argc);
     Float* f = new Float(u);
     E->push_back(new Token_CONSTANT(f));
   }
@@ -225,15 +226,16 @@ public:
   explicit RDIST_POISSON() : FUNCTION() {}
 public:
   void stack_op(Expression* E)const override {
-    Base const* args[2];
-    get_args(E, args, 2);
+    const int argmax = 3;
+    Base const* args[argmax];
+    int argc = get_args(E, args, 2, argmax);
 
-    double a0 = get_double(args[0]);
-    int32_t init = get_int(args[1]);
+    double a0 = get_double(args[argc-2]);
+    int32_t& seed = get_seed(argc, argmax, args);
 
-    double u = rdist::poisson(random_seed(init), a0);
+    double u = rdist::poisson(seed, a0);
 
-    delete_args(E, 2);
+    delete_args(E, argc);
     Float* f = new Float(u);
     E->push_back(new Token_CONSTANT(f));
   }
@@ -245,15 +247,16 @@ public:
   explicit RDIST_CHI_SQUARE() : FUNCTION() {}
 public:
   void stack_op(Expression* E)const override {
-    Base const* args[2];
-    get_args(E, args, 2);
+    const int argmax = 3;
+    Base const* args[argmax];
+    int argc = get_args(E, args, 2, argmax);
 
-    int a0 = get_int(args[0]);
-    int32_t init = get_int(args[1]);
+    int a0 = get_int(args[argc-2]);
+    int32_t& seed = get_seed(argc, argmax, args);
 
-    double u = rdist::chi_square(random_seed(init), a0);
+    double u = rdist::chi_square(seed, a0);
 
-    delete_args(E, 2);
+    delete_args(E, argc);
     Float* f = new Float(u);
     E->push_back(new Token_CONSTANT(f));
   }
@@ -265,15 +268,16 @@ public:
   explicit RDIST_T() : FUNCTION() {}
 public:
   void stack_op(Expression* E)const override {
-    Base const* args[2];
-    get_args(E, args, 2);
+    const int argmax = 3;
+    Base const* args[argmax];
+    int argc = get_args(E, args, 2, argmax);
 
-    int a0 = get_int(args[0]);
-    int32_t init = get_int(args[1]);
+    int a0 = get_int(args[argc-2]);
+    int32_t& seed = get_seed(argc, argmax, args);
 
-    double u = rdist::t(random_seed(init), a0);
+    double u = rdist::t(seed, a0);
 
-    delete_args(E, 2);
+    delete_args(E, argc);
     Float* f = new Float(u);
     E->push_back(new Token_CONSTANT(f));
   }
@@ -284,17 +288,18 @@ class RDIST_ERLANG : public FUNCTION {
 public:
   explicit RDIST_ERLANG() : FUNCTION() {}
 public:
-  void stack_op(Expression* E)const override { untested();
-    Base const* args[3];
-    get_args(E, args, 3);
+  void stack_op(Expression* E)const override {
+    const int argmax = 4;
+    Base const* args[argmax];
+    int argc = get_args(E, args, 3, argmax);
 
-    double a0 = get_double(args[0]);
-    double a1 = get_double(args[1]);
-    int32_t init = get_int(args[2]);
+    double a0 = get_double(args[argc-3]);
+    double a1 = get_double(args[argc-2]);
+    int32_t& seed = get_seed(argc, argmax, args);
 
-    double u = rdist::erlangian(random_seed(init), a1, a0);
+    double u = rdist::erlangian(seed, a1, a0);
 
-    delete_args(E, 3);
+    delete_args(E, argc);
     Float* f = new Float(u);
     E->push_back(new Token_CONSTANT(f));
   }
