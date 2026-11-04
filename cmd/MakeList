@@ -5,7 +5,11 @@ INSTALL_FILES = ${PLUGINS}
 INSTALL_DIR = $(PREFIX)/lib/gnucap/plugins/cmd
 
 TESTDIR = tests
+REFDIR = ref
 TEST_PLUGINS = ${PLUGINS}
+TEST_HDR_LINES = 11
+GNUCAP = gnucap
+GNUCAP_ARGS = ${TEST_PLUGINS:%=-a ./%}
 
 # BUG
 # include ${top_srcdir}/Make.test

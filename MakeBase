@@ -28,5 +28,3 @@ distclean-local:
         install install-here check all distclean-local
 
 .PHONY: all clean distclean check
-
-include ${top_srcdir}/Make.test
