@@ -1,4 +1,3 @@
 #!/bin/sh
-# temporary kludge. use local version
 dirname=$( dirname $0 )
-exec ${dirname}/../configure "$@"
+exec gnucap-0oconf --srcdir="$dirname" "$@"
