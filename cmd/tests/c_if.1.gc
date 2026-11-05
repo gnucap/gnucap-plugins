@@ -1,0 +1,19 @@
+verilog
+
+`if 1
+resistor R2(\0 , \1 );
+resistor R3(\0 , \1 );
+`else
+resistor ERROR1(\0 , \1 );
+`endif
+
+`if 0
+resistor ERROR2(\0 , \1 );
+`else
+resistor R0(\0 , \1 );
+resistor R1(\0 , \1 );
+`endif
+
+list
+
+end

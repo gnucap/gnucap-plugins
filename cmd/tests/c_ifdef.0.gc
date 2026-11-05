@@ -1,0 +1,16 @@
+verilog
+
+`ifdef __GNUCAP__
+`ifdef __GNUCAP__
+`ifdef __GNUCAP__
+`ifdef __GNUCAP__
+`ifdef XXX
+`else
+`printf "nest\n"
+`endif
+`endif
+`endif
+`endif
+`endif
+
+end

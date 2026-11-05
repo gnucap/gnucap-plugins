@@ -1,0 +1,20 @@
+
+verilog
+
+`if 0
+`printf "x\n"
+`printf "y\n"
+`if 0
+`if 0
+`if 0
+`endif
+`endif
+`endif
+`printf "fail\n"
+`else
+`printf "pass\n"
+`endif
+
+list
+
+end

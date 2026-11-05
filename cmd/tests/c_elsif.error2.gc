@@ -1,0 +1,13 @@
+
+verilog
+
+`if 0
+`else
+`printf "here!\n"
+`elsif GNUCAP
+resistor ERROR(\1 , \2 );
+`endif
+
+list
+
+end

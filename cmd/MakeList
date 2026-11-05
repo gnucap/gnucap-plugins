@@ -1,4 +1,4 @@
-PLUGINS = c_echo.so c_sweep.so c_printf.so
+PLUGINS = c_echo.so c_sweep.so c_printf.so c_vpp.so
 TARGET = ${PLUGINS}
 
 INSTALL_FILES = ${PLUGINS}

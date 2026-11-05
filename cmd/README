@@ -11,3 +11,6 @@ These plugins are a work in progress. See tests for basic usage.
   execute a command block multiple times.
   this variant modifies parameter values
   does not support nested calls
+
+- c_vpp.cc. verilog preprocessor
+  plain constants and conditional blocks, no macro definitions.

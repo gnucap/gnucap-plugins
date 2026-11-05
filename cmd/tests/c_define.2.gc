@@ -1,0 +1,9 @@
+verilog
+
+`undef FOO
+`define FOO
+`undef FOO
+
+`ifndef FOO
+`printf "OK\n"
+`endif

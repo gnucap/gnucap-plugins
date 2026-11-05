@@ -1,6 +1,6 @@
 spice
 
-.printf "hello"
+.printf "hello\n"
 .printf " world\n" 3
 .printf " x %f" 42
 * BUG

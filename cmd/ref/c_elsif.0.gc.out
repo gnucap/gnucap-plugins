@@ -1,0 +1,7 @@
+1
+`ifdef __GNUCAP__
+`printf "1\n" 
+`printf "2\n" 
+`else 
+`printf "3\n" 
+`endif 

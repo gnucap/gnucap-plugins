@@ -1,0 +1,21 @@
+verilog
+
+`printf "unmatched test\n"
+`elsif
+
+`printf "nest test\n"
+`if 1
+`printf "good.\n"
+`elsif 0
+`printf "error1\n"
+`elsif 1
+`printf "error2\n"
+`elsif 0
+`else
+`elsif __GNUCAP_VAMS__
+`printf "error\n"
+`endif
+
+list
+
+end

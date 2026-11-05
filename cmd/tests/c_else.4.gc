@@ -1,0 +1,29 @@
+verilog
+
+`ifndef __GNUCAP__
+`printf "ERROR 0\n"
+
+`ifdef UNDEFINED
+`printf "ERROR 1\n"
+`else
+`printf "ERROR 2\n"
+`endif
+
+`endif
+
+`if 0
+ `if 0
+ `printf "ERROR 3\n"
+ `else
+ `printf "ERROR 4\n"
+ `endif
+`else
+ `if 0
+ `printf "ERROR 5\n"
+ `else
+ `printf "OK\n"
+ `endif
+`endif
+
+end
+

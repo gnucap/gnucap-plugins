@@ -1,0 +1,16 @@
+verilog
+
+`ifndef __GNUCAP__
+  `ifdef __GNUCAP__
+  `else
+  `endif
+`else
+  `ifdef AAAA
+  `printf "wrong.\n"
+  `elsif __GNUCAP__
+  `printf "right1\n"
+  `endif
+  `printf "right2\n"
+`endif
+
+end

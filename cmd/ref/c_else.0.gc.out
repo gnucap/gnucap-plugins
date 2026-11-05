@@ -1,0 +1,15 @@
+>>>>>`printf "hello world\n"
+hello world
+>>>>>`if 0
+>>>>>`else 
+>>>>>`printf "okay\n" 
+okay
+>>>>>`endif 
+>>>>>list
+`printf "hello world\n"
+`if 0
+`printf "error\n" 
+`else 
+`printf "okay\n" 
+`endif 
+>>>>>end

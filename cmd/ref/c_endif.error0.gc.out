@@ -1,0 +1,7 @@
+hello
+`endif
+^ ? unmatched endif
+world
+`printf "hello\n"
+`endif
+`printf "world\n"

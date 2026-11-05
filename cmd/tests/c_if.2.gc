@@ -1,0 +1,17 @@
+verilog
+
+`if 1
+resistor X1(\0 , \1 );
+`else
+capacitor X1(\0 , \1 );
+`endif
+
+list X1
+
+`if 0
+resistor X2(\0 , \1 );
+`else
+capacitor X2(\0 , \1 );
+`endif
+
+list X*

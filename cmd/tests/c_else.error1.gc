@@ -1,0 +1,15 @@
+verilog
+
+`printf "hello\n"
+
+`ifdef __GNUCAP__
+`else
+`else
+`else
+`else
+`else
+`endif
+
+`printf "world\n"
+
+end

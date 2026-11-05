@@ -1,0 +1,13 @@
+verilog
+options trace
+
+`printf "hello world\n"
+
+`if 0
+`printf "error\n"
+`else
+`printf "okay\n"
+`endif
+
+list
+end

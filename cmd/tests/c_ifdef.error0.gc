@@ -1,0 +1,15 @@
+verilog
+
+`printf "hello\n"
+
+`ifdef
+`printf "FAIL\n"
+`endif
+
+`printf "hello2\n"
+
+`ifndef
+`printf "hmmm\n"
+`endif
+
+end

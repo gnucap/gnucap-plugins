@@ -1,0 +1,20 @@
+verilog
+
+`if 0
+resistor ERROR0(\0 , \1 );
+`elsif __GNUCAP__
+resistor R0(\0 , \1 );
+list
+`endif
+
+`if 0
+resistor ERROR1(\0 , \1 );
+`elsif FOOO
+resistor ERROR2(\0 , \1 );
+`elsif __GNUCAP__
+resistor R1(\0 , \1 );
+`endif
+
+list
+
+end

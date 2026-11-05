@@ -1,0 +1,18 @@
+already defined: FOO
+not defined: BAR
+not defined: FOO
+`ifdef FOO
+resistor #() R1 (.p(\1 ),.n(\0 ));
+`endif 
+`ifdef GNUCAP
+resistor #() RGNU (.p(\1 ),.n(\0 ));
+`endif 
+`undef FOO
+`undef BAR
+`undef FOO
+`ifdef FOO
+resistor #() R2(\1 , \0 ); ;
+`endif 
+`ifndef FOO
+resistor #() R2 (.p(\2 ),.n(\0 ));
+`endif 

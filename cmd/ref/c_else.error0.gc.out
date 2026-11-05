@@ -1,0 +1,7 @@
+hello
+`else
+^ ? misplaced else
+world
+`printf "hello\n"
+`else
+`printf "world\n"

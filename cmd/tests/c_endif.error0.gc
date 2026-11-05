@@ -1,0 +1,8 @@
+verilog
+
+`printf "hello\n"
+`endif
+`printf "world\n"
+
+list
+end

@@ -1,0 +1,16 @@
+unmatched test
+`elsif
+^ ? misplaced `elsif
+nest test
+good.
+`elsif __GNUCAP_VAMS__ 
+^ ? `elsif after else?
+`printf "unmatched test\n"
+`printf "nest test\n"
+`if 1
+`printf "good.\n" 
+`printf "error1\n" 
+`printf "error2\n" 
+`else 
+`printf "error\n" 
+`endif 
