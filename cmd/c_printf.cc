@@ -29,7 +29,12 @@
 /*--------------------------------------------------------------------------*/
 namespace {
 /*--------------------------------------------------------------------------*/
-class CMD_ : public CMD {
+class CMD_PRINTF : public CMD {
+public:
+  CMD_PRINTF() : CMD() {}
+private:
+  CMD_PRINTF(CMD_PRINTF const& p) : CMD(p) {}
+  CMD* clone()const override {return new CMD_PRINTF(*this);}
 public:
   void do_it(CS& cmd, CARD_LIST* Scope)override {
     assert(Scope);

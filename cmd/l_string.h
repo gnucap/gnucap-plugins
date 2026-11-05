@@ -69,7 +69,7 @@ public:
     if(f.skip1('\"')) {
       trace1("qs parse1", f.tail());
       parse_(f);
-    }else{ untested();
+    }else{
     }
   }
   std::string val_string()const override	{ untested();
